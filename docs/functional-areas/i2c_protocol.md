@@ -20,7 +20,9 @@ are zero. Responses start with the command byte and have zero-filled unused byte
 | SET_COLOR_FADE | 0x07 | 9 | `[CMD, W, R, G, B, fadeSeconds(f32)]`, raw color target and fade duration |
 
 `fadeSeconds` is a little-endian float32 in seconds. Zero means instantaneous.
-The fade command starts a new fade only when the target color actually changes.
+Values above 60s are clamped to 60s. Negative, infinite and NaN values are
+treated as zero. The fade command starts a new fade only when the target color
+actually changes.
 Brightness correction is enabled by default and applied on-device. Thermal
 limiting continues to apply regardless of correction or fade state.
 

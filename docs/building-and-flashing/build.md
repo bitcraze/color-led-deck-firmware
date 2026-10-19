@@ -19,6 +19,17 @@ cmake --build build/Release
 
 This will generate the firmware binary at `build/Release/color-led.elf`.
 
+### Host Tests
+
+The I2C reception logic has host regression tests, which need a host C compiler
+with AddressSanitizer and UndefinedBehaviorSanitizer support:
+
+```bash
+sh tests/run.sh
+```
+
+See [I2C Protocol](../functional-areas/i2c_protocol.md#host-regression-tests) for what they cover.
+
 ## Flashing
 
 Once built, flash the firmware to the board using the Crazyradio and `cfloader`:

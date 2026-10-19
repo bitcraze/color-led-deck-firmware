@@ -39,6 +39,7 @@
 #include "i2c_protocol.h"
 #include <stdbool.h>
 #include <string.h>
+#include <math.h>
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -113,6 +114,9 @@ static rgbw_t target_color = {0, 0, 0, 0};
 static rgbw_t current_raw_color = {0, 0, 0, 0};
 static float tFade = 0.0f;
 static float tFadeRemaining = 0.0f;
+
+// Upper bound for a requested fade.
+#define MAX_FADE_SECONDS 60.0f
 
 static rgbw_t display_color = {0, 0, 0, 0};
 static bool brightness_corr_enabled = true;
@@ -884,6 +888,11 @@ static void processCommand(const uint8_t *aRxBuffer, uint8_t *aTxBuffer)
         };
         float fadeTime;
         memcpy(&fadeTime, &aRxBuffer[5], sizeof(float));
+        if (!isfinite(fadeTime) || fadeTime < 0.0f) {
+          fadeTime = 0.0f;
+        } else if (fadeTime > MAX_FADE_SECONDS) {
+          fadeTime = MAX_FADE_SECONDS;
+        }
 
         if (target.w != target_color.w || target.r != target_color.r ||
             target.g != target_color.g || target.b != target_color.b) {
