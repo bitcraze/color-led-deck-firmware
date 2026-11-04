@@ -22,7 +22,9 @@ Complete documentation is available in the [docs](docs/) folder:
 
 ## Contributing
 
-This project is part of the Bitcraze ecosystem. For contribution guidelines, see the [Bitcraze Contribution Guidelines](https://www.bitcraze.io/development/contribute/general-guidelines/).
+Before you open a pull request, please read our [General guidelines for code contributions](https://www.bitcraze.io/development/contribute/general-guidelines/).
+
+For other ways to contribute, see the [contribute page](https://www.bitcraze.io/development/contribute/).
 
 ## License
 
