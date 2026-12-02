@@ -17,11 +17,29 @@ cmake --preset Release
 cmake --build build/Release
 ```
 
-This will generate the firmware binary at `build/Release/color-led.elf`.
+This will generate the firmware binary at `build/Release/color-led.bin`.
+
+### Host Tests
+
+The I2C reception logic has host regression tests, which need a host C compiler
+with AddressSanitizer and UndefinedBehaviorSanitizer support:
+
+```bash
+sh tests/run.sh
+```
+
+See [I2C Protocol](../functional-areas/i2c_protocol.md#host-regression-tests) for what they cover.
 
 ## Flashing
 
-Once built, flash the firmware to the board using the Crazyradio and `cfloader`:
+Once built, flash the firmware to the board using the Crazyradio and [cfcli](https://github.com/bitcraze/cfcli):
+```bash
+cfcli bootload flash --bin build/Release/color-led.bin --targets bcColorLedBot:col-fw
+
+cfcli bootload flash --bin build/Release/color-led.bin --targets bcColorLedTop:col-fw
+```
+
+Or the Crazyradio and `cfloader`:
 
 ```bash
 cfloader flash build/Release/color-led.bin deck-bcColorLedBot:col-fw -w radio://0/80/2M/E7E7E7E7E7
